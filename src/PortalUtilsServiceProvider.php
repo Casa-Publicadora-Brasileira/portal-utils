@@ -3,6 +3,8 @@
 namespace CasaPublicadoraBrasileira\PortalUtils;
 
 use CasaPublicadoraBrasileira\PortalUtils\Auth\CachedUserProvider;
+use CasaPublicadoraBrasileira\PortalUtils\Commands\ClearModelCache;
+use CasaPublicadoraBrasileira\PortalUtils\Commands\InitTelescope;
 use CasaPublicadoraBrasileira\PortalUtils\Commands\MakeDomain;
 use CasaPublicadoraBrasileira\PortalUtils\Commands\MakePayload;
 use CasaPublicadoraBrasileira\PortalUtils\Commands\MakeQueryDomain;
@@ -24,6 +26,8 @@ class PortalUtilsServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->commands([
+                ClearModelCache::class,
+                InitTelescope::class,
                 MakeDomain::class,
                 MakePayload::class,
                 MakeQueryDomain::class,
